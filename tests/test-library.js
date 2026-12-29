@@ -10,6 +10,7 @@ const Database = require('better-sqlite3');
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+const os = require('os');
 
 function listAudioFiles(dir) {
   const audioExt = new Set(['.mp3', '.flac', '.wav', '.ogg', '.opus', '.m4a', '.aac']);
@@ -38,7 +39,10 @@ db.exec(`
   );
 `);
 
-const folder = path.join(__dirname, 'audio');
+const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'fella-player-audio-fixtures-'));
+for (const ext of ['mp3', 'flac', 'wav', 'ogg', 'opus', 'm4a', 'aac']) {
+  fs.writeFileSync(path.join(folder, `fixture.${ext}`), 'test-fixture');
+}
 const files = listAudioFiles(folder);
 console.log('Found audio files:', files.length);
 
@@ -67,6 +71,7 @@ console.log('Tracks:');
 for (const r of rows) console.log('  ', r.file_id.slice(0, 8), '|', path.basename(r.canonical_path), '|', r.scan_state);
 
 db.close();
+fs.rmSync(folder, { recursive: true, force: true });
 console.log('Library import test: PASS');
 
 [executed on device: Koushick (2c3aa141-5f0d-4571-b1f9-2594b0e83db6)]
