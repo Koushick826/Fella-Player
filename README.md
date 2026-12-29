@@ -64,15 +64,13 @@ The Electron Builder configuration targets x64 Windows installer and portable bu
 
 ## Tests
 
-The repository includes standalone test scripts:
+Run the full standalone test suite with:
 
 ```bash
-node tests/test-migration.js
-node tests/test-artwork-lyrics.js
-node tests/test-ipc-allowlist.js
-node tests/test-playback.js
-node tests/test-library.js
+npm test
 ```
+
+The command runs migration, artwork/lyrics, IPC allow-list, playback and library scanner tests.
 
 The existing development test log records passing results for these suites on the maintainer's Windows environment. Please rerun them in your own environment before relying on the results.
 
