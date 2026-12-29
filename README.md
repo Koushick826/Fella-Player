@@ -86,4 +86,4 @@ Never commit API keys, passwords, private music files, local databases, signing 
 
 ## License
 
-A repository license has not yet been added. Until a license is selected and published, the source is publicly viewable but is not licensed for reuse, modification or redistribution.
+Fella Player is released under the ISC License. See [LICENSE](LICENSE) for the complete license text.
