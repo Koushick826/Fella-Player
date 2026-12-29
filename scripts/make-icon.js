@@ -172,5 +172,3 @@ if (!fs.existsSync(outDir)) fs.mkdirSync(outDir, { recursive: true });
 const outPath = path.join(outDir, 'icon.ico');
 fs.writeFileSync(outPath, ico);
 console.log('Created icon:', outPath, `(${ico.length} bytes)`);
-
-[executed on device: Koushick (2c3aa141-5f0d-4571-b1f9-2594b0e83db6)]
