@@ -11,8 +11,7 @@
     "dev": "concurrently \"vite\" \"wait-on http://localhost:5173 && electron .\"",
     "build": "vite build",
     "start": "electron .",
-    "package": "electron-builder",
-    "prepackage": "node scripts/make-icon.js"
+    "package": "electron-builder"
   },
   "build": {
     "appId": "com.fella.player",
@@ -26,7 +25,6 @@
       "output": "release"
     },
     "win": {
-      "icon": "assets/icon.ico",
       "target": [
         {
           "target": "nsis",
