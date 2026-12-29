@@ -231,5 +231,3 @@ module.exports = {
   runMigrations,
   SCHEMA_VERSION
 };
-
-[executed on device: Koushick (2c3aa141-5f0d-4571-b1f9-2594b0e83db6)]
