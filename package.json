@@ -11,7 +11,8 @@
     "dev": "concurrently \"vite\" \"wait-on http://localhost:5173 && electron .\"",
     "build": "vite build",
     "start": "electron .",
-    "package": "electron-builder"
+    "package": "electron-builder",
+    "test": "node tests/test-migration.js && node tests/test-artwork-lyrics.js && node tests/test-ipc-allowlist.js && node tests/test-playback.js && node tests/test-library.js"
   },
   "build": {
     "appId": "com.fella.player",
