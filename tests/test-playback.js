@@ -73,5 +73,3 @@ db.close();
 
 console.log(`\nPlayback test: ${passed} passed, ${failed} failed`);
 process.exit(failed > 0 ? 1 : 0);
-
-[executed on device: Koushick (2c3aa141-5f0d-4571-b1f9-2594b0e83db6)]
