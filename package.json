@@ -1,0 +1,113 @@
+{
+  "name": "fella-player",
+  "productName": "Fella Player",
+  "version": "1.0.0",
+  "description": "Local-first Windows desktop music player with glass UI, synchronized lyrics, and tray playback",
+  "main": "electron/main.js",
+  "author": "koush",
+  "license": "ISC",
+  "type": "commonjs",
+  "scripts": {
+    "dev": "concurrently \"vite\" \"wait-on http://localhost:5173 && electron .\"",
+    "build": "vite build",
+    "start": "electron .",
+    "package": "electron-builder"
+  },
+  "build": {
+    "appId": "com.fella.player",
+    "productName": "Fella Player",
+    "files": [
+      "dist/**",
+      "electron/**",
+      "package.json"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "icon": "assets/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "fileAssociations": [
+        {
+          "ext": "mp3",
+          "name": "MP3 Audio",
+          "description": "MP3 audio file",
+          "role": "Viewer"
+        },
+        {
+          "ext": "flac",
+          "name": "FLAC Audio",
+          "description": "FLAC audio file",
+          "role": "Viewer"
+        },
+        {
+          "ext": "wav",
+          "name": "WAV Audio",
+          "description": "WAV audio file",
+          "role": "Viewer"
+        },
+        {
+          "ext": "ogg",
+          "name": "OGG Audio",
+          "description": "OGG audio file",
+          "role": "Viewer"
+        },
+        {
+          "ext": "opus",
+          "name": "Opus Audio",
+          "description": "Opus audio file",
+          "role": "Viewer"
+        },
+        {
+          "ext": "m4a",
+          "name": "M4A Audio",
+          "description": "M4A audio file",
+          "role": "Viewer"
+        },
+        {
+          "ext": "aac",
+          "name": "AAC Audio",
+          "description": "AAC audio file",
+          "role": "Viewer"
+        }
+      ]
+    }
+  },
+  "keywords": [
+    "music-player",
+    "electron",
+    "react",
+    "windows"
+  ],
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "concurrently": "^10.1.0",
+    "electron": "^45.8.1",
+    "electron-builder": "^26.18.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.4",
+    "wait-on": "^9.5.1"
+  },
+  "dependencies": {
+    "@types/three": "^0.187.0",
+    "better-sqlite3": "^13.2.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0"
+  }
+}

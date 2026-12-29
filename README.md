@@ -1,45 +1,89 @@
 # Fella Player
 
-A local-first desktop music player for Windows, built with Electron, React, TypeScript and SQLite.
+A local-first Windows desktop music player built with Electron, React, TypeScript and SQLite.
 
-> **Project status:** Active development. This public repository is being prepared for the existing Fella Player application. Features described as planned or in progress are not represented as completed.
+Fella Player is designed to make a personal music library feel modern while keeping playback and library data on the user's device.
 
-## Vision
+## Current project status
 
-Fella Player aims to make a personal music library feel modern without requiring a streaming account. Music files stay on the user's device, with a polished interface for browsing and listening.
+The application source is now published in this repository. Development is active; some hardware-dependent features remain unverified.
 
-## Planned and in-progress features
+### Implemented in the current codebase
+- Electron desktop shell with a React renderer
+- Local music library backed by SQLite
+- Playback queue, favourites, history and playlists
+- Album artwork and synchronized LRC lyrics support
+- Visualizer, coverflow and 3D album-art views
+- Audio settings and device-selection UI
+- Karaoke interface and microphone-related code paths
 
-- Local music library and playback
-- SQLite-backed library metadata
-- Album artwork and lyrics
-- Dark, glass-inspired interface
-- Audio device selection and audio settings
-- Bluetooth output support through the operating system
-- Karaoke mode with live microphone-based pitch and timing feedback
+### In progress or requiring real-device validation
+- End-to-end Bluetooth and audio-device switching across Windows hardware
+- Live microphone pitch/timing evaluation for karaoke
+- Tray/minimize workflow validation on target hardware
+- Any online ranking, cloud or advanced AI services
 
-Feature availability may vary while development continues. See [ROADMAP.md](ROADMAP.md).
+See [ROADMAP.md](ROADMAP.md) for planned work. A visible interface or API surface does not necessarily mean a feature has completed hardware validation.
 
-## Technology
+## Screenshots
+
+Screenshots will be added as the interface is prepared for public release.
+
+## Tech stack
 
 - Electron
-- React
+- React 19
 - TypeScript
 - Vite
-- SQLite
+- SQLite via better-sqlite3
+- Three.js
 
-## Source availability
+## Requirements
 
-This repository currently contains project documentation and is being prepared for the application source. The full application source has not yet been published here. Setup and development instructions will be added with the source.
+- Windows 10/11 (Windows is the current target)
+- Node.js 24 or a compatible supported release
+- npm
+
+## Run locally
+
+```bash
+git clone https://github.com/Koushick826/Fella-Player.git
+cd Fella-Player
+npm install
+npm run dev
+```
+
+## Build
+
+```bash
+npm run build
+npm run package
+```
+
+The Electron Builder configuration targets x64 Windows installer and portable builds. Packaged output is written to `release/`.
+
+## Tests
+
+The repository includes standalone test scripts:
+
+```bash
+node tests/test-migration.js
+node tests/test-artwork-lyrics.js
+node tests/test-ipc-allowlist.js
+node tests/test-playback.js
+node tests/test-library.js
+```
+
+The existing development test log records passing results for these suites on the maintainer's Windows environment. Please rerun them in your own environment before relying on the results.
 
 ## Contributing
 
-Bug reports, feature ideas and thoughtful contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
+Bug reports, feature ideas and pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first.
 
 ## Security
 
-Do not publish API keys, passwords, personal music files, database files, signing certificates or other private data. See [SECURITY.md](SECURITY.md).
+Never commit API keys, passwords, private music files, local databases, signing certificates or other sensitive data. See [SECURITY.md](SECURITY.md) for reporting guidance.
 
 ## License
 
-No license has been selected yet. Until a license file is added, all rights are reserved by the copyright holder.
+A repository license has not yet been added. Until a license is selected and published, the source is publicly viewable but is not licensed for reuse, modification or redistribution.

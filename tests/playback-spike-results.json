@@ -1,0 +1,32 @@
+[
+  {
+    "format": "mp3",
+    "play": true,
+    "note": "duration=2s decodedOK"
+  },
+  {
+    "format": "flac",
+    "play": true,
+    "note": "duration=2s decodedOK"
+  },
+  {
+    "format": "wav",
+    "play": true,
+    "note": "duration=2s decodedOK"
+  },
+  {
+    "format": "ogg",
+    "play": true,
+    "note": "duration=2.002902s decodedOK"
+  },
+  {
+    "format": "opus",
+    "play": true,
+    "note": "duration=2.0065s decodedOK"
+  },
+  {
+    "format": "m4a",
+    "play": true,
+    "note": "duration=2s decodedOK"
+  }
+]
