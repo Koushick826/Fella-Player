@@ -92,5 +92,3 @@ export function getCurrentLine(lines: LrcLine[], currentTimeSec: number, offsetM
   const idx = getHighlightIndex(lines, currentTimeSec, offsetMs);
   return idx >= 0 ? lines[idx].text : null;
 }
-
-[executed on device: Koushick (2c3aa141-5f0d-4571-b1f9-2594b0e83db6)]
